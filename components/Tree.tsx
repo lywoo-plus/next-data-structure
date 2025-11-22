@@ -1,19 +1,18 @@
 'use client'
 
 import { TreeNode } from '@/types/tree-node'
-import Node from './Node'
+import Node, { NodeProps } from './Node'
 
-type TreeNodeType = TreeNode | null
-
-function TreeRenderer(props: { node: TreeNodeType; type?: 'left' | 'right' }) {
+function TreeRenderer(props: NodeProps) {
   if (!props.node) return null
 
   return (
     <div className="relative flex flex-col items-center gap-2">
-      <Node value={props.node.value} type={props.type} />
+      <Node {...props} node={props.node} type={props.type} />
+
       <div className="flex gap-2">
-        <TreeRenderer node={props.node.left} type="left" />
-        <TreeRenderer node={props.node.right} type="right" />
+        <TreeRenderer {...props} node={props.node.left} type="left" />
+        <TreeRenderer {...props} node={props.node.right} type="right" />
       </div>
     </div>
   )
@@ -26,7 +25,29 @@ export default function Tree() {
 
   return (
     <div>
-      <TreeRenderer node={root} />
+      <TreeRenderer
+        node={root}
+        onClickLeftRemoveButton={(node) => {
+          console.log('🪲🪲🪲🪲🪲')
+          console.log('left remove button')
+          console.log('🪲🪲🪲🪲🪲')
+        }}
+        onClickLeftAddButton={(node) => {
+          console.log('🪲🪲🪲🪲🪲')
+          console.log('left add button')
+          console.log('🪲🪲🪲🪲🪲')
+        }}
+        onClickRightRemoveButton={(node) => {
+          console.log('🪲🪲🪲🪲🪲')
+          console.log('right remove button')
+          console.log('🪲🪲🪲🪲🪲')
+        }}
+        onClickRightAddButton={(node) => {
+          console.log('🪲🪲🪲🪲🪲')
+          console.log(node)
+          console.log('🪲🪲🪲🪲🪲')
+        }}
+      />
     </div>
   )
 }
